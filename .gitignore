@@ -1,0 +1,25 @@
+# 편집기·IDE 설정
+.idea/
+.vscode/
+*.swp
+*~
+
+# 운영체제가 만드는 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 그림 만들기 (.manim) — 가상환경과 렌더 중간 결과
+.manim/.venv/
+.manim/media/
+__pycache__/
+*.pyc
+
+# LaTeX·Manim 이 남기는 로그와 임시 파일
+*.log
+*.aux
+*.dvi
+*.xdv
+
+# Claude Code 의 개인 설정 (공유 문서 .claude/CLAUDE.md, .claude/series-plan.md 는 커밋)
+.claude/settings.local.json
