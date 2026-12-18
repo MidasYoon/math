@@ -1,4 +1,6 @@
-"""matplotlib 공통 스타일 — 모든 글자를 xelatex + kotex 로 조판 (Manim mstyle.py 와 같은 글꼴).
+"""matplotlib 공통 스타일 — 모든 글자를 lualatex + kotex 로 조판 (Manim mstyle.py 와 같은 글꼴).
+
+xelatex 가 아니라 lualatex 인 이유: MiKTeX 25.12 에서 xelatex 의 PDF 변환(dvipdfmx)이 그림에 따라 비정상 종료됨.
 
 한글: HY신명조(굵게는 HY견명조), 숫자·수식: LaTeX 기본(Computer Modern).
 사용:  from mplstyle import *   (pyplot 을 불러오기 전에 이 파일을 먼저 import)
@@ -17,7 +19,7 @@ if os.path.isdir(_MIKTEX) and _MIKTEX not in os.environ["PATH"]:
     os.environ["PATH"] = _MIKTEX + os.pathsep + os.environ["PATH"]
 
 plt.rcParams.update({
-    "pgf.texsystem": "xelatex",
+    "pgf.texsystem": "lualatex",  # xelatex 는 dvipdfmx 가 가끔 죽음
     "pgf.rcfonts": False,
     "pgf.preamble": (
         r"\usepackage{amsmath}\usepackage{kotex}"
@@ -41,7 +43,7 @@ C_GRID = "#e6e6e6"
 
 def title(ax, text):
     """왼쪽 위 굵은 제목 (HY견명조)."""
-    ax.set_title(text, fontsize=14, fontweight="bold", loc="left", color=C_TEXT, pad=12)
+    ax.set_title(r"\boldmath " + text, fontsize=14, fontweight="bold", loc="left", color=C_TEXT, pad=12)
 
 
 def save(fig, path, dpi=200):

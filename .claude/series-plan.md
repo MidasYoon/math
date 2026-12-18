@@ -30,13 +30,14 @@
   - `POST /study/ajax/get_math_exam_paper_list` (`exam_type=csat`) → 시험지 목록
   - `POST /study/ajax/get_math_exam_paper` (`paper_id`) → 문항
   - 응답은 JSON 이고 `data` 로 감싸져 있지 않습니다(최상위에 `paper_list` 등).
-- 지금은 사이트에 수능 문항만 있어서 수능 문항만 씁니다. 모의고사 문항이 등록되면 모의고사 문항도 씁니다.
+- 수능 문항(`exam_type=csat`)을 주로 씁니다. 2026-12-18 기준 사이트에 모의고사(2026학년도 7월 고3 전국연합학력평가)도 등록되어 있으므로, 알맞은 문항이 있으면 모의고사 문항도 씁니다.
+- 문항 응답은 `paper` 와 `sections` 로 오고, 문항은 `sections` 의 각 항목 안 배열에 `question_no`, `content`(HTML + LaTeX), `answer` 로 들어 있습니다.
 
 ---
 
 ## 2. 확정 구성 (29편, 2026-12-18 기준)
 
-★ = 이미 작성한 글 (13편). 나머지 16편은 아직 파일이 없습니다. 새 글은 아래 번호로 만듭니다.
+★ = 이미 작성한 글 (15편). 나머지 14편은 아직 파일이 없습니다. 새 글은 아래 번호로 만듭니다.
 순서는 **앞 글에서 얻은 결과를 뒤 글에서 쓰도록** 짠 것입니다. 큰 줄기: e(050) → 테일러(090) → 오일러(130) → π(170·180) → 바젤(190) → 감마(230) → 라마누잔(280).
 
 ### 새 주제가 추가될 때 — 순서 재편성
@@ -92,8 +93,8 @@
 ### 5부 확률이 종 모양이 되기까지
 | 번호 | 글 | 다룰 내용 |
 |---|---|---|
-| 250 | 뷔퐁의 바늘과 큰 수의 법칙 | 바늘을 던져 π 구하기, 던질수록 비율이 확률로 다가감 |
-| 260 | 컨볼루션 | 2018 수능 가형 30번(역대 최고 난도로 알려짐): 텐트 함수 * 잘린 cos, 가운데 구간 $g=\frac{4}{\pi^2}\cos\pi t$, 답 21 |
+| 250 ★ | 뷔퐁의 바늘과 큰 수의 법칙 (`250-buffon-needle-and-law-of-large-numbers`) | 바늘을 던져 π 구하기, 던질수록 비율이 확률로 다가감 |
+| 260 ★ | 컨볼루션 (`260-convolution`) | 2018 수능 가형 30번(역대 최고 난도로 알려짐, 사이트 원문으로 확인): 텐트 함수 * 잘린 cos, 가운데 구간 $g=\frac{4}{\pi^2}\cos\pi t$, 답 21 |
 | 270 | 중심극한정리 | 컨볼루션을 거듭하면 종 모양 |
 
 ### 6부 마무리
@@ -184,7 +185,9 @@
 - 장기적으로는 사용자가 시간 날 때마다 matplotlib·원본 그림을 **조금씩 Manim 으로 바꿔 나갑니다.** 어느 그림을 언제 바꿀지는 사용자가 그때그때 지시하고, 지시 없이 먼저 바꾸지 않습니다.
 
 **글꼴 (사용자 확정, Manim·matplotlib 공통)**: 수식에 쓰는 글꼴과 맞춥니다. 한글은 **HY신명조**(굵게는 HY견명조), 숫자·수식은 LaTeX 기본 **Computer Modern**(사이트 본문 수식의 KaTeX 와 같은 모양).
-- matplotlib 도 **pgf 백엔드 + xelatex + kotex** 로 모든 글자를 LaTeX 조판해서 Manim 그림과 글자 모양을 똑같이 맞춥니다. 공통 설정은 `.manim/mpl/mplstyle.py` — 새 matplotlib 스크립트는 pyplot 보다 먼저 `from mplstyle import *` 를 하고, 저장은 `save(fig, "…/fig-NNN.png")`.
+- matplotlib 도 **pgf 백엔드 + lualatex + kotex** 로 모든 글자를 LaTeX 조판해서 Manim 그림과 글자 모양을 똑같이 맞춥니다. 공통 설정은 `.manim/mpl/mplstyle.py` — 새 matplotlib 스크립트는 pyplot 보다 먼저 `from mplstyle import *` 를 하고, 저장은 `save(fig, "…/fig-NNN.png")`. (xelatex 가 아니라 lualatex 인 이유: MiKTeX 25.12 에서 xelatex 의 PDF 변환 dvipdfmx 가 그림에 따라 비정상 종료됨. Manim 은 xelatex 그대로.)
+- 실행 (저장소 최상위에서): `.manim/.venv/Scripts/python .manim/mpl/250_buffon.py topics/250-buffon-needle-and-law-of-large-numbers`. 처음 실행할 때는 MiKTeX 가 패키지를 받느라 오래 걸리고, 그 뒤로는 그림 5장에 약 20초.
+- MiKTeX 를 winget 으로 설치할 수 없으면 CTAN 의 `systems/win32/miktex/setup/windows-x64/basic-miktex-<버전>-x64.exe` 를 받아 `--unattended --private --auto-install=yes` 로 설치합니다.
 - 준비물은 Manim 과 같습니다: MiKTeX(xelatex, kotex), HY신명조·HY견명조 글꼴. 여기에 `pip install matplotlib pillow`.
 - 글자가 LaTeX 로 처리되므로 숫자는 `"$2.7146$"` 처럼 `$...$` 로 감싸고, `%`, `&`, `#`, `_` 는 `\%` 처럼 이스케이프합니다.
 - 맑은 고딕은 쓰지 않습니다. (140·150 의 기존 matplotlib 그림은 맑은 고딕이지만 그대로 둡니다.)
@@ -256,7 +259,8 @@
 - 2026-12-18 080 미적분학의 기본정리, 140 n차 방정식의 근과 복소평면, 150 황금비와 피보나치 세 편을 새로 썼다.
   - 사용자 지시: Manim 은 렌더가 오래 걸리므로 **새 그림은 matplotlib 으로 그린다**(같은 색 팔레트). 140·150 그림은 그때 맑은 고딕으로 그렸고, 이후 새 그림은 4절 "글꼴"대로 HY신명조 + LaTeX(`.manim/mpl/mplstyle.py`). 스크립트는 `.manim/mpl/<번호>_<이름>.py`, 실행: `python .manim/mpl/140_roots.py topics/140-roots-and-complex-plane`.
   - 080 그림 3장은 지시 전에 Manim 으로 만들어 두었다(`.manim/scenes/080_ftc.py`). 140·150 은 matplotlib.
-- 다음에 쓸 글: 쓰지 않은 16편 중 사용자가 고르는 것부터.
+- 2026-12-18 250 뷔퐁의 바늘과 큰 수의 법칙, 260 컨볼루션 두 편을 새로 썼다. 그림은 `.manim/mpl/mplstyle.py`(HY신명조 + LaTeX) 를 쓴 첫 matplotlib 그림이다(`.manim/mpl/250_buffon.py`, `260_convolution.py`). 260 이 "다음 글 **중심극한정리**" 를 가리키므로 270 을 쓸 때 이어지게 한다.
+- 다음에 쓸 글: 쓰지 않은 14편 중 사용자가 고르는 것부터.
 
 ---
 
