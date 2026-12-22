@@ -1,4 +1,4 @@
-"""230 감마 함수 — 그림 1~3"""
+"""240 감마 함수 — 그림 1~3"""
 import math
 import numpy as np
 from mstyle import *

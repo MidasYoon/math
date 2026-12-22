@@ -1,5 +1,5 @@
-"""260 컨볼루션 — 그림 1~5 (matplotlib, mplstyle)
-사용: python 260_convolution.py <출력 폴더>
+"""270 컨볼루션 — 그림 1~5 (matplotlib, mplstyle)
+사용: python 270_convolution.py <출력 폴더>
 """
 import sys, os, math
 from mplstyle import *

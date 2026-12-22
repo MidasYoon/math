@@ -1,5 +1,5 @@
-"""250 뷔퐁의 바늘과 큰 수의 법칙 — 그림 1~5 (matplotlib, mplstyle)
-사용: python 250_buffon.py <출력 폴더>
+"""260 뷔퐁의 바늘과 큰 수의 법칙 — 그림 1~5 (matplotlib, mplstyle)
+사용: python 260_buffon.py <출력 폴더>
 """
 import sys, os, math, random
 from mplstyle import *

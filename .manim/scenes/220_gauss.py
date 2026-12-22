@@ -1,4 +1,4 @@
-"""210 가우스 적분 — 그림 1~4"""
+"""220 가우스 적분 — 그림 1~4"""
 import math
 import numpy as np
 from mstyle import *

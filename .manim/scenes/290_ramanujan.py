@@ -1,4 +1,4 @@
-"""280 라마누잔의 합 — 그림 1~3"""
+"""290 라마누잔의 합 — 그림 1~3"""
 import math
 import numpy as np
 from mstyle import *
